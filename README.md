@@ -6,7 +6,7 @@ Desarrollo y Operaciones de Software (DOSW)
 
 EQUIPO DOSW
 
-![alt text](LogoPrincipal-1.png)
+![alt text](Logo.png)
 
  # DOSW-2026-POKEDEX-JoseGarcia
 
@@ -14,9 +14,9 @@ EQUIPO DOSW
 
 ## Casos de Uso
 
-![alt text](casos_uso_entrenador.png)
-
 ![alt text](casos_uso_administrador.png)
+
+![alt text](casos_uso_entrenador.png)
 
 ## ✨ Funcionalidades
 
