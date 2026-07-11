@@ -18,6 +18,47 @@ EQUIPO DOSW
 
 ![alt text](casos_uso_entrenador.png)
 
+## Diagramas
+
+Clases
+![alt text](src/main/resources/Images/clases.svg)
+
+Componentes especificos
+![alt text](<src/main/resources/Images/componentes especificos.svg>)
+
+Componentes generales
+![alt text](<src/main/resources/Images/componentes generales.svg>)
+
+Contexto
+![alt text](src/main/resources/Images/contexto.svg)
+
+Entidad
+![alt text](src/main/resources/Images/entidad.svg)
+
+
+##  Tests 
+
+Reporte de Cobertura
+![alt text](<src/main/resources/Images/Reporte de Cobertura.png>)
+
+Swagger
+![alt text](src/main/resources/Images/swagger1.png)
+![alt text](src/main/resources/Images/swagger2.png)
+
+## 📊 Métricas del Proyecto
+
+| Métrica | Valor |
+|------------------------|--------------------|
+| **Tests**              | 50 pasando         |
+| **Cobertura total**    | 80%                |
+| **Cobertura de ramas** | 48%                |
+| **Clases analizadas**  | 27                 |
+| **Líneas de código**   | 1,513              |
+| **Líneas cubiertas**   | 1,213              |
+
+*Reporte generado con JaCoCo 
+
+
 ## ✨ Funcionalidades
 
 ### Usuario (Entrenador)
@@ -61,13 +102,15 @@ EQUIPO DOSW
 ---
 
 🔗 Enlaces del Proyecto Jira
-
 https://frozmoor.atlassian.net/jira/software/projects/DOSW/boards/1
 
 ---
 
-
-
 [text](<src/main/resources/Requisitos CrimesonDex Base.docx>)
+
+
+👤 Autor: José García
+Desarrollo y Operaciones de Software (DOSW)
+2026 - Intersemestral
 
 

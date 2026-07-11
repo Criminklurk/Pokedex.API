@@ -13,13 +13,3 @@ public record PokemonResponse(
     Boolean hasMega,
     PokemonStatsResponse stats
 ) {}
-
-public record PokemonStatsResponse(
-    Integer hp,
-    Integer attack,
-    Integer defense,
-    Integer specialAttack,
-    Integer specialDefense,
-    Integer speed,
-    Integer total
-) {}

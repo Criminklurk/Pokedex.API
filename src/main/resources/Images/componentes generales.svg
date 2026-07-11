@@ -1,0 +1,65 @@
+<svg viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="700" fill="#f7f9fc"/>
+  <text x="450" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a2e">Diagrama de Componentes General (C4 - Nivel 2)</text>
+  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#555">Arquitectura por capas de CrimsonDex</text>
+
+  <!-- Controller layer -->
+  <rect x="120" y="90" width="660" height="90" rx="8" fill="#8B0000" stroke="#1a1a2e" stroke-width="2"/>
+  <text x="450" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">controller</text>
+  <text x="450" y="138" text-anchor="middle" font-size="11" fill="#fdd">api · impl · dto · mapper · handler · swagger</text>
+  <text x="450" y="156" text-anchor="middle" font-size="10" fill="#fbb">Recibe HTTP, valida DTOs, delega al Core, retorna respuestas</text>
+
+  <path d="M 450 180 L 450 205" stroke="#333" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- Core layer -->
+  <rect x="120" y="210" width="660" height="110" rx="8" fill="#B22222" stroke="#1a1a2e" stroke-width="2"/>
+  <text x="450" y="238" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">core</text>
+  <text x="450" y="258" text-anchor="middle" font-size="11" fill="#fdd">model · port · service.interfaces · service.impl · exception</text>
+  <text x="450" y="278" text-anchor="middle" font-size="10" fill="#fbb">Lógica de negocio pura, sin JPA. Define puertos que la persistencia implementa</text>
+  <text x="450" y="296" text-anchor="middle" font-size="10" fill="#fbb">(Inversión de dependencias)</text>
+
+  <path d="M 450 320 L 450 345" stroke="#333" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- Persistence layer -->
+  <rect x="120" y="350" width="660" height="110" rx="8" fill="#4a0000" stroke="#1a1a2e" stroke-width="2"/>
+  <text x="450" y="378" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">persistence</text>
+  <text x="450" y="398" text-anchor="middle" font-size="11" fill="#fdd">entity.relational · entity.document · repository · adapter · mapper</text>
+  <text x="450" y="416" text-anchor="middle" font-size="10" fill="#fbb">Implementa los puertos del Core. Traduce Entity ↔ Model de dominio</text>
+  <text x="450" y="434" text-anchor="middle" font-size="10" fill="#fbb">PostgreSQL (JPA) y MongoDB (Document)</text>
+
+  <!-- Security (side, cross-cutting) -->
+  <rect x="120" y="480" width="315" height="90" rx="8" fill="#2d2d3a" stroke="#8B0000" stroke-width="2"/>
+  <text x="277" y="508" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">security</text>
+  <text x="277" y="528" text-anchor="middle" font-size="10" fill="#ccc">JwtService · JwtAuthFilter</text>
+  <text x="277" y="544" text-anchor="middle" font-size="10" fill="#ccc">UserDetailsServiceImpl · SecurityConfig</text>
+  <text x="277" y="560" text-anchor="middle" font-size="9" fill="#999">Transversal: filtra cada petición HTTP</text>
+
+  <!-- Config (side, cross-cutting) -->
+  <rect x="465" y="480" width="315" height="90" rx="8" fill="#2d2d3a" stroke="#8B0000" stroke-width="2"/>
+  <text x="622" y="508" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">config</text>
+  <text x="622" y="528" text-anchor="middle" font-size="10" fill="#ccc">AppConfig · OpenApiConfig</text>
+  <text x="622" y="544" text-anchor="middle" font-size="9" fill="#999">Beans compartidos, Swagger, CORS</text>
+
+  <path d="M 277 480 L 277 465" stroke="#8B0000" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowRed)"/>
+  <path d="M 622 480 L 622 465" stroke="#8B0000" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowRed)"/>
+
+  <!-- Databases -->
+  <rect x="120" y="600" width="315" height="60" rx="6" fill="#336699"/>
+  <text x="277" y="635" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">PostgreSQL</text>
+  <rect x="465" y="600" width="315" height="60" rx="6" fill="#4d8033"/>
+  <text x="622" y="635" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">MongoDB</text>
+
+  <path d="M 277 460 L 277 598" stroke="#333" stroke-width="2" marker-end="url(#arrow2)"/>
+  <path d="M 622 460 L 622 598" stroke="#333" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#8B0000"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="685" text-anchor="middle" font-size="11" fill="#777">Regla: cada capa solo conoce a la inmediatamente inferior. Ninguna capa se salta otra.</text>
+</svg>

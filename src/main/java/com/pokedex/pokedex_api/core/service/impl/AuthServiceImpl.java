@@ -4,9 +4,10 @@ import com.pokedex.pokedex_api.controller.dto.request.LoginRequest;
 import com.pokedex.pokedex_api.controller.dto.request.RegisterRequest;
 import com.pokedex.pokedex_api.controller.dto.response.TokenResponse;
 import com.pokedex.pokedex_api.core.exception.DuplicateResourceException;
+import com.pokedex.pokedex_api.core.exception.ResourceNotFoundException;
+import com.pokedex.pokedex_api.core.model.User;
+import com.pokedex.pokedex_api.core.port.UserPersistencePort;
 import com.pokedex.pokedex_api.core.service.interfaces.AuthService;
-import com.pokedex.pokedex_api.persistence.entity.relational.UserEntity;
-import com.pokedex.pokedex_api.persistence.repository.relational.UserJpaRepository;
 import com.pokedex.pokedex_api.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +24,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 public class AuthServiceImpl implements AuthService {
 
-    private final UserJpaRepository userRepository;
+    private static final long TOKEN_EXPIRATION_MS = 86_400_000L;
+
+    private final UserPersistencePort userPort;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
@@ -31,11 +34,11 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public TokenResponse register(RegisterRequest request) {
-        if (userRepository.existsByEmail(request.email())) {
+        if (userPort.existsByEmail(request.email())) {
             throw new DuplicateResourceException("User", "email", request.email());
         }
 
-        UserEntity user = UserEntity.builder()
+        User user = User.builder()
                 .email(request.email())
                 .password(passwordEncoder.encode(request.password()))
                 .name(request.name())
@@ -43,17 +46,11 @@ public class AuthServiceImpl implements AuthService {
                 .enabled(true)
                 .build();
 
-        userRepository.save(user);
+        User saved = userPort.save(user);
 
-        UserDetails userDetails = org.springframework.security.core.userdetails.User
-                .withUsername(user.getEmail())
-                .password(user.getPassword())
-                .roles("TRAINER")
-                .build();
+        String token = jwtService.generateToken(toUserDetails(saved));
 
-        String token = jwtService.generateToken(userDetails);
-
-        return new TokenResponse(token, "Bearer", user.getEmail(), user.getRole(), 86400000L);
+        return new TokenResponse(token, "Bearer", saved.getEmail(), saved.getRole(), TOKEN_EXPIRATION_MS);
     }
 
     @Override
@@ -65,9 +62,17 @@ public class AuthServiceImpl implements AuthService {
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         String token = jwtService.generateToken(userDetails);
 
-        UserEntity user = userRepository.findByEmail(request.email())
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+        User user = userPort.findByEmail(request.email())
+                .orElseThrow(() -> new ResourceNotFoundException("User", "email", request.email()));
 
-        return new TokenResponse(token, "Bearer", user.getEmail(), user.getRole(), 86400000L);
+        return new TokenResponse(token, "Bearer", user.getEmail(), user.getRole(), TOKEN_EXPIRATION_MS);
+    }
+
+    private UserDetails toUserDetails(User user) {
+        return org.springframework.security.core.userdetails.User
+                .withUsername(user.getEmail())
+                .password(user.getPassword())
+                .roles(user.getRole())
+                .build();
     }
 }

@@ -5,6 +5,7 @@ import com.pokedex.pokedex_api.controller.dto.request.PokemonRequest;
 import com.pokedex.pokedex_api.controller.dto.response.PokemonResponse;
 import com.pokedex.pokedex_api.controller.mapper.PokemonDtoMapper;
 import com.pokedex.pokedex_api.core.model.Pokemon;
+import com.pokedex.pokedex_api.core.model.PokemonFilter;
 import com.pokedex.pokedex_api.core.service.interfaces.PokemonService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -23,8 +24,25 @@ public class PokemonController implements PokemonApi {
     private final PokemonDtoMapper mapper;
 
     @Override
-    public ResponseEntity<Page<PokemonResponse>> findAll(Pageable pageable) {
-        return ResponseEntity.ok(pokemonService.findAll(pageable).map(mapper::toResponse));
+    public ResponseEntity<Page<PokemonResponse>> findAll(Pageable pageable, String name, Long regionId,
+                                                          String type, Integer generation, Boolean hasMega,
+                                                          Integer minTotal, Integer maxTotal) {
+        boolean hasFilters = name != null || regionId != null || type != null || generation != null
+                || hasMega != null || minTotal != null || maxTotal != null;
+
+        Page<Pokemon> result = hasFilters
+                ? pokemonService.search(PokemonFilter.builder()
+                        .name(name)
+                        .regionId(regionId)
+                        .type(type)
+                        .generation(generation)
+                        .hasMega(hasMega)
+                        .minTotal(minTotal)
+                        .maxTotal(maxTotal)
+                        .build(), pageable)
+                : pokemonService.findAll(pageable);
+
+        return ResponseEntity.ok(result.map(mapper::toResponse));
     }
 
     @Override

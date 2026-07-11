@@ -6,10 +6,12 @@ import com.pokedex.pokedex_api.controller.dto.response.PokemonResponse;
 import com.pokedex.pokedex_api.controller.mapper.PokemonDtoMapper;
 import com.pokedex.pokedex_api.core.model.Pokemon;
 import com.pokedex.pokedex_api.core.service.interfaces.PokemonService;
+import com.pokedex.pokedex_api.security.JwtService;
+import com.pokedex.pokedex_api.security.UserDetailsServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -29,14 +31,19 @@ class PokemonControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @MockitoBean
     private PokemonService pokemonService;
 
     @MockitoBean
     private PokemonDtoMapper mapper;
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private UserDetailsServiceImpl userDetailsServiceImpl;
 
     @Test
     void findById_returns200() throws Exception {

@@ -1,0 +1,122 @@
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+  <rect width="1000" height="780" fill="#f7f9fc"/>
+  <text x="500" y="35" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a2e">Diagrama de Clases</text>
+  <text x="500" y="58" text-anchor="middle" font-size="13" fill="#555">Foco en la capa Core (modelos de negocio y contratos)</text>
+
+  <!-- Pokemon class -->
+  <g>
+    <rect x="60" y="90" width="230" height="150" fill="#fff" stroke="#8B0000" stroke-width="2"/>
+    <rect x="60" y="90" width="230" height="26" fill="#8B0000"/>
+    <text x="175" y="108" text-anchor="middle" font-weight="bold" fill="#fff">Pokemon</text>
+    <line x1="60" y1="116" x2="290" y2="116" stroke="#fff"/>
+    <text x="70" y="132">- id: Long</text>
+    <text x="70" y="146">- nationalNumber: Integer</text>
+    <text x="70" y="160">- name: String</text>
+    <text x="70" y="174">- types: List&lt;String&gt;</text>
+    <text x="70" y="188">- region: String</text>
+    <text x="70" y="202">- generation: Integer</text>
+    <text x="70" y="216">- hasMega: Boolean</text>
+    <text x="70" y="230">- stats: PokemonStats</text>
+  </g>
+
+  <!-- PokemonStats -->
+  <g>
+    <rect x="60" y="280" width="230" height="130" fill="#fff" stroke="#B22222" stroke-width="2"/>
+    <rect x="60" y="280" width="230" height="26" fill="#B22222"/>
+    <text x="175" y="298" text-anchor="middle" font-weight="bold" fill="#fff">PokemonStats</text>
+    <line x1="60" y1="306" x2="290" y2="306" stroke="#fff"/>
+    <text x="70" y="322">- hp: Integer</text>
+    <text x="70" y="336">- attack: Integer</text>
+    <text x="70" y="350">- defense: Integer</text>
+    <text x="70" y="364">- specialAttack: Integer</text>
+    <text x="70" y="378">- specialDefense: Integer</text>
+    <text x="70" y="392">- speed: Integer</text>
+  </g>
+  <path d="M 175 240 L 175 278" stroke="#333" stroke-width="1.5" marker-end="url(#diamond)"/>
+  <text x="182" y="262" font-size="9" fill="#555">1..1</text>
+
+  <!-- PokemonFilter -->
+  <g>
+    <rect x="60" y="440" width="230" height="140" fill="#fff" stroke="#4a0000" stroke-width="2"/>
+    <rect x="60" y="440" width="230" height="26" fill="#4a0000"/>
+    <text x="175" y="458" text-anchor="middle" font-weight="bold" fill="#fff">PokemonFilter</text>
+    <line x1="60" y1="466" x2="290" y2="466" stroke="#fff"/>
+    <text x="70" y="482">- name: String</text>
+    <text x="70" y="496">- regionId: Long</text>
+    <text x="70" y="510">- type: String</text>
+    <text x="70" y="524">- generation: Integer</text>
+    <text x="70" y="538">- hasMega: Boolean</text>
+    <text x="70" y="552">- minTotal / maxTotal: Integer</text>
+  </g>
+
+  <!-- PokemonService interface -->
+  <g>
+    <rect x="400" y="90" width="260" height="170" fill="#fff" stroke="#333" stroke-width="2"/>
+    <rect x="400" y="90" width="260" height="40" fill="#2d2d3a"/>
+    <text x="530" y="108" text-anchor="middle" font-size="9" fill="#ccc">«interface»</text>
+    <text x="530" y="122" text-anchor="middle" font-weight="bold" fill="#fff">PokemonService</text>
+    <line x1="400" y1="130" x2="660" y2="130" stroke="#fff"/>
+    <text x="410" y="148">+ findAll(Pageable): Page&lt;Pokemon&gt;</text>
+    <text x="410" y="164">+ search(Filter, Pageable): Page</text>
+    <text x="410" y="180">+ findById(Long): Pokemon</text>
+    <text x="410" y="196">+ create(Pokemon): Pokemon</text>
+    <text x="410" y="212">+ update(Long, Pokemon): Pokemon</text>
+    <text x="410" y="228">+ delete(Long): void</text>
+  </g>
+
+  <!-- PokemonServiceImpl -->
+  <g>
+    <rect x="400" y="290" width="260" height="90" fill="#fff" stroke="#8B0000" stroke-width="2"/>
+    <rect x="400" y="290" width="260" height="26" fill="#8B0000"/>
+    <text x="530" y="308" text-anchor="middle" font-weight="bold" fill="#fff">PokemonServiceImpl</text>
+    <line x1="400" y1="316" x2="660" y2="316" stroke="#fff"/>
+    <text x="410" y="332">- pokemonPort: PokemonPersistencePort</text>
+    <text x="410" y="348">(implementa PokemonService)</text>
+    <text x="410" y="364">(delega toda la lógica al puerto)</text>
+  </g>
+  <path d="M 530 270 L 530 288" stroke="#333" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#hollow)"/>
+
+  <!-- PokemonPersistencePort interface -->
+  <g>
+    <rect x="400" y="420" width="260" height="150" fill="#fff" stroke="#333" stroke-width="2"/>
+    <rect x="400" y="420" width="260" height="40" fill="#2d2d3a"/>
+    <text x="530" y="438" text-anchor="middle" font-size="9" fill="#ccc">«interface»</text>
+    <text x="530" y="452" text-anchor="middle" font-weight="bold" fill="#fff">PokemonPersistencePort</text>
+    <line x1="400" y1="460" x2="660" y2="460" stroke="#fff"/>
+    <text x="410" y="478">+ findById(Long): Optional&lt;Pokemon&gt;</text>
+    <text x="410" y="494">+ findAll(Pageable): Page</text>
+    <text x="410" y="510">+ search(Filter, Pageable): Page</text>
+    <text x="410" y="526">+ existsById / existsByNationalNumber</text>
+    <text x="410" y="542">+ save(Pokemon): Pokemon</text>
+    <text x="410" y="558">+ deleteById(Long): void</text>
+  </g>
+  <path d="M 530 380 L 530 418" stroke="#333" stroke-width="1.5" marker-end="url(#diamond)"/>
+  <text x="537" y="402" font-size="9" fill="#555">usa</text>
+
+  <!-- PokemonPersistenceAdapter (persistence layer, shown for context) -->
+  <g>
+    <rect x="740" y="420" width="230" height="80" fill="#fff" stroke="#4a0000" stroke-width="2" stroke-dasharray="5 3"/>
+    <rect x="740" y="420" width="230" height="26" fill="#4a0000"/>
+    <text x="855" y="438" text-anchor="middle" font-weight="bold" fill="#fff">PokemonPersistenceAdapter</text>
+    <line x1="740" y1="446" x2="970" y2="446" stroke="#fff"/>
+    <text x="750" y="462">(capa persistence)</text>
+    <text x="750" y="478">implementa el puerto</text>
+  </g>
+  <path d="M 660 480 L 738 460" stroke="#333" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#hollow)"/>
+
+  <!-- Team relationship note -->
+  <path d="M 290 155 L 400 175" stroke="#333" stroke-width="1.5" marker-end="url(#diamond)"/>
+  <text x="330" y="160" font-size="9" fill="#555">retorna/recibe</text>
+
+  <defs>
+    <marker id="diamond" markerWidth="12" markerHeight="12" refX="10" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+    <marker id="hollow" markerWidth="14" markerHeight="14" refX="10" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fff" stroke="#333" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <text x="500" y="620" text-anchor="middle" font-size="11" fill="#777">Pokemon y PokemonStats son modelos inmutables (@Value + @Builder). PokemonFilter encapsula criterios de búsqueda.</text>
+  <text x="500" y="638" text-anchor="middle" font-size="11" fill="#777">PokemonService (interfaz) desacopla el Controller de la implementación; PokemonPersistencePort desacopla el Service de JPA.</text>
+</svg>

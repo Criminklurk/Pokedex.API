@@ -3,6 +3,7 @@ package com.pokedex.pokedex_api.core.service.impl;
 import com.pokedex.pokedex_api.core.exception.DuplicateResourceException;
 import com.pokedex.pokedex_api.core.exception.ResourceNotFoundException;
 import com.pokedex.pokedex_api.core.model.Pokemon;
+import com.pokedex.pokedex_api.core.model.PokemonFilter;
 import com.pokedex.pokedex_api.core.port.PokemonPersistencePort;
 import com.pokedex.pokedex_api.core.service.interfaces.PokemonService;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,11 @@ public class PokemonServiceImpl implements PokemonService {
     @Override
     public Page<Pokemon> findAll(Pageable pageable) {
         return pokemonPort.findAll(pageable);
+    }
+
+    @Override
+    public Page<Pokemon> search(PokemonFilter filter, Pageable pageable) {
+        return pokemonPort.search(filter, pageable);
     }
 
     @Override

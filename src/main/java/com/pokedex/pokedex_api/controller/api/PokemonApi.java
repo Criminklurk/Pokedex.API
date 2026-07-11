@@ -21,8 +21,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/v1/pokemon")
 public interface PokemonApi {
 
-    @Operation(summary = "Listar todos los Pokémon",
-               description = "Retorna lista paginada. Acceso público.")
+    @Operation(summary = "Listar o filtrar Pokémon",
+               description = "Retorna lista paginada. Acceso público. Si se envía algún parámetro de filtro, se aplica sobre el listado.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Lista obtenida",
                      content = @Content(schema = @Schema(implementation = PokemonResponse.class))),
@@ -30,7 +30,21 @@ public interface PokemonApi {
     })
     @GetMapping
     ResponseEntity<Page<PokemonResponse>> findAll(
-        @PageableDefault(size = 20, sort = "nationalNumber") Pageable pageable);
+        @PageableDefault(size = 20, sort = "nationalNumber") Pageable pageable,
+        @Parameter(description = "Buscar por nombre (coincidencia parcial)")
+        @RequestParam(required = false) String name,
+        @Parameter(description = "Filtrar por ID de región")
+        @RequestParam(required = false) Long regionId,
+        @Parameter(description = "Filtrar por tipo, ej: Fuego, Agua")
+        @RequestParam(required = false) String type,
+        @Parameter(description = "Filtrar por generación")
+        @RequestParam(required = false) Integer generation,
+        @Parameter(description = "Filtrar por si tiene Mega Evolución")
+        @RequestParam(required = false) Boolean hasMega,
+        @Parameter(description = "Puntaje total mínimo de estadísticas")
+        @RequestParam(required = false) Integer minTotal,
+        @Parameter(description = "Puntaje total máximo de estadísticas")
+        @RequestParam(required = false) Integer maxTotal);
 
     @Operation(summary = "Obtener Pokémon por ID")
     @ApiResponse(responseCode = "404", description = "Pokémon no encontrado")

@@ -1,4 +1,4 @@
-package com.pokedex.pokedex_api;
+package com.pokedex.pokedex_api.persistance.adapter;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
