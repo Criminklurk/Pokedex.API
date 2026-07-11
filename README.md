@@ -14,9 +14,11 @@ EQUIPO DOSW
 
 ## Casos de Uso
 
-![alt text](casos_uso_administrador.png)
+src/main/resources/Images/casos_uso_administrador.png
 
-![alt text](casos_uso_entrenador.png)
+![alt text](src/main/resources/Images/casos_uso_entrenador.png)
+
+
 
 ## Diagramas
 
@@ -110,7 +112,9 @@ https://frozmoor.atlassian.net/jira/software/projects/DOSW/boards/1
 
 
 👤 Autor: José García
+
 Desarrollo y Operaciones de Software (DOSW)
+
 2026 - Intersemestral
 
 
