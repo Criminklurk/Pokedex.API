@@ -14,11 +14,9 @@ EQUIPO DOSW
 
 ## Casos de Uso
 
-src/main/resources/Images/casos_uso_administrador.png
+![alt text](src/main/resources/Images/casos_uso_administrador.png)
 
 ![alt text](src/main/resources/Images/casos_uso_entrenador.png)
-
-
 
 ## Diagramas
 
