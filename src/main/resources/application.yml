@@ -3,10 +3,10 @@ spring:
     name: pokedex-api
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/pokedex_db
-    username: postgres
-    password: password
-    driver-class-name: org.postgresql.Driver
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/pokedex_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:org.postgresql.Driver}
 
   jpa:
     hibernate:
@@ -20,15 +20,15 @@ spring:
 
   data:
     mongodb:
-      uri: mongodb://localhost:27017/pokedex_stats
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/pokedex_stats}
 
   flyway:
-    enabled: true
+    enabled: ${SPRING_FLYWAY_ENABLED:true}
     locations: classpath:db/migration
     baseline-on-migrate: true
 
 server:
-  port: 8080
+  port: ${PORT:8080}
   servlet:
     context-path: /api
 
