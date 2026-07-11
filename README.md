@@ -10,6 +10,12 @@ EQUIPO DOSW
 
  # DOSW-2026-POKEDEX-JoseGarcia
 
+ link render
+
+ https://crimsondex-api.onrender.com
+
+Metricas
+![alt text](src/main/resources/Images/metricas.png)
 ---
 
 ## Casos de Uso
